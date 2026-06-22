@@ -3,7 +3,24 @@ import 'package:http/http.dart' as http;
 import 'dart:convert';
 import 'register_screen.dart';
 
-// --- MÀN HÌNH CHỦ (Bạn cần đảm bảo file này tồn tại hoặc tạo mới) ---
+// --- BƯỚC 1: THÊM CLASS LOGIC VÀO PHÍA TRÊN ---
+class AuthService {
+  Future<bool> login(String email, String password) async {
+    final url = Uri.parse('http://10.0.2.2:8000/login');
+    try {
+      final response = await http.post(
+        url,
+        headers: {"Content-Type": "application/json"},
+        body: json.encode({"email": email, "password": password}),
+      );
+      return response.statusCode == 200;
+    } catch (e) {
+      return false;
+    }
+  }
+}
+
+// --- MÀN HÌNH CHỦ ---
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
   @override
@@ -19,39 +36,27 @@ class LoginScreen extends StatelessWidget {
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
 
+  // --- BƯỚC 2: KHAI BÁO SERVICE ---
+  final AuthService _authService = AuthService();
+
   LoginScreen({super.key});
 
-  // Hàm xử lý đăng nhập
+  // --- BƯỚC 3: SỬA HÀM _login ĐỂ DÙNG SERVICE ---
   Future<void> _login(BuildContext context) async {
-    final url = Uri.parse('http://10.0.2.2:8000/login');
-    try {
-      final response = await http.post(
-        url,
-        headers: {"Content-Type": "application/json"},
-        body: json.encode({
-          "email": _emailController.text,
-          "password": _passwordController.text,
-        }),
+    bool success = await _authService.login(_emailController.text, _passwordController.text);
+
+    if (success) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Đăng nhập thành công!"), backgroundColor: Colors.green),
       );
 
-      if (response.statusCode == 200) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text("Đăng nhập thành công!"), backgroundColor: Colors.green),
-        );
-
-        // --- ĐIỀU HƯỚNG SANG TRANG CHỦ ---
-        Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(builder: (context) => const HomeScreen()),
-        );
-      } else {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text("Email hoặc mật khẩu không đúng!"), backgroundColor: Colors.red),
-        );
-      }
-    } catch (e) {
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (context) => const HomeScreen()),
+      );
+    } else {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("Lỗi kết nối server"), backgroundColor: Colors.orange),
+        const SnackBar(content: Text("Email hoặc mật khẩu không đúng!"), backgroundColor: Colors.red),
       );
     }
   }
