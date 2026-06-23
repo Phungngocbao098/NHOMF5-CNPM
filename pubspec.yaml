@@ -1,5 +1,5 @@
 name: pharma_lookup_app
-description: "A new Flutter project."
+description: "Ứng dụng tra cứu dược phẩm thông minh."
 publish_to: 'none'
 version: 1.0.0+1
 
@@ -9,23 +9,36 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+
+  # Giao diện và Font
   cupertino_icons: ^1.0.8
-  http: ^1.2.0
-  # Hỗ trợ font chữ đẹp
   google_fonts: ^6.2.1
-  # Lưu token đăng nhập, trạng thái người dùng
-  shared_preferences: ^2.2.3
-  # Hỗ trợ hiển thị icon vector sắc nét
   flutter_svg: ^2.0.10
+
+  # Kết nối API và quản lý dữ liệu
+  http: ^1.2.1
+  shared_preferences: ^2.3.0
+
+  # Biểu đồ cho tính năng Thống kê
+  fl_chart: ^0.66.0
+
+  # Xử lý hình ảnh (Tải, chọn, hiển thị)
+  image_picker: ^1.0.7
+  image_cropper: ^8.0.0
+  cached_network_image: ^3.3.1
+
+  # Quản lý trạng thái
+  provider: ^6.1.2
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^6.0.0
+  flutter_lints: ^5.0.0
 
 flutter:
   uses-material-design: true
-  # Khai báo thư mục chứa ảnh
+
+  # Cấu hình assets chuẩn
   assets:
     - assets/images/
     - assets/icons/
